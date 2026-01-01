@@ -1,0 +1,91 @@
+[build-system]
+requires = [
+	"setuptools>=65.5.0",
+	"wheel",
+	"versioneer",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llvmlite"
+version = "0.0.0"
+description = "lightweight wrapper around basic LLVM functionality"
+readme = "README.rst"
+requires-python = ">=3.10"
+license = "BSD-2-Clause AND Apache-2.0 WITH LLVM-exception"
+authors = [ { name = "llvmlite contributors" } ]
+classifiers = [
+	"Development Status :: 4 - Beta",
+	"Intended Audience :: Developers",
+	"Operating System :: OS Independent",
+	"Programming Language :: Python",
+	"Programming Language :: Python :: 3",
+	"Programming Language :: Python :: 3.10",
+	"Topic :: Software Development :: Code Generators",
+	"Topic :: Software Development :: Compilers",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "http://llvmlite.readthedocs.io"
+Source = "https://github.com/numba/llvmlite"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["llvmlite*"]
+
+[tool.versioneer]
+VCS = "git"
+versionfile_source = "llvmlite/_version.py"
+tag_prefix = "v"
+parentdir_prefix = "llvmlite-"
+
+[tool.uv]
+# configure uv to build wheel distributions
+build = { wheel = true }
+
+[tool.coverage.run]
+branch = true
+source = ["llvmlite"]
+
+[tool.coverage.report]
+exclude_lines = [
+	"pragma: no cover",
+	"if __name__ == .__main__.:",
+]
+omit = [
+	"*/__main__.py",
+	"llvmlite/enum.py",
+	"llvmlite/six.py",
+	"llvmlite/_version.py",
+	"llvmlite/tests/customize.py",
+]
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.ruff]
+line-length = 80
+extend-ignore = ["E20", "E231", "E241", "E26", "E731", "E741"]
+exclude = [
+	"__pycache__",
+	".git",
+	"*.pyc",
+	"*~",
+	"*.o",
+	"*.so",
+	"*.cpp",
+	"*.c",
+	"*.h",
+	"__init__.py",
+	"_version.py",
+]
+
+[tool.black]
+line-length = 80
+
+[tool.isort]
+profile = "black"
+line_length = 80
+known_first_party = ["llvmlite"]
+skip = ["__init__.py", "_version.py"]
